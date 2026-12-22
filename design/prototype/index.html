@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-app="book-store-front" data-assets="assets/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype index · BookStore</title>
+<meta name="description" content="Prototype index · BookStore">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="app">
+<header class="topbar" data-inert-with-drawer>
+<button id="nav-toggle" class="icon-btn" type="button" aria-controls="sidenav" aria-expanded="true" aria-label="Collapse navigation"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg></button>
+<a class="brand" href="books.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-books"/></svg></span><span>BookStore</span></a>
+<span class="topbar-spacer"></span>
+<div class="topbar-actions"><button class="icon-btn theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="icon i-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg><svg class="icon i-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg></button><details class="menu"><summary aria-label="Account: admin"><span class="avatar" aria-hidden="true">AD</span><span class="menu-name">admin</span><svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"/></svg></summary><div class="menu-panel"><div class="menu-head"><strong>admin</strong><span class="muted">Administrator</span></div><ul><li><a href="#"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-user"/></svg>My account</a></li><li><button type="button" data-toast="Logged out|"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-logout"/></svg>Log out</button></li></ul></div></details></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Main" data-label="Main navigation">
+<div class="drawer-head"><a class="brand" href="books.html"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-books"/></svg></span><span>BookStore</span></a><button class="icon-btn" type="button" data-close-drawer aria-label="Close navigation"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-x"/></svg></button></div>
+<div class="nav-group" style="margin-bottom:var(--space-3)"><label class="visually-hidden" for="menu-filter">Filter menu</label><div class="input-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg><input id="menu-filter" class="input" type="search" placeholder="Filter menu"></div></div>
+<div class="nav-group"><ul class="nav-list"><li><a class="nav-link" href="books.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-dashboard"/></svg><span>Home</span></a></li></ul></div>
+<div class="nav-group"><p class="nav-heading" id="ng-bs">Book Store</p><ul class="nav-list" aria-labelledby="ng-bs"><li><a class="nav-link" href="books.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-book"/></svg><span>Books</span></a></li><li><a class="nav-link" href="authors.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-pen"/></svg><span>Authors</span></a></li></ul></div>
+<div class="nav-group"><p class="nav-heading" id="ng-ad">Administration</p><ul class="nav-list" aria-labelledby="ng-ad"><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield"/></svg><span>Identity management</span></a></li><li><a class="nav-link" href="#"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-grid"/></svg><span>Settings</span></a></li></ul></div>
+</nav>
+<div class="scrim" data-close-drawer></div>
+<main id="main" tabindex="-1" data-inert-with-drawer><div class="content">
+<div class="page-header"><div><h1>BookStore · prototype</h1><p class="page-sub">PORT-77 wave-2 design for PORT-36. Target look of ABP's free LeptonX Lite theme after the override sheet design/theme/bookstore-theme.css. Spec: Paca Docs › 04 Design › Wave 2 › UX Spec — BookStore.</p></div></div>
+<div class="panel"><div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="table"><thead><tr><th scope="col">Screen</th><th scope="col">What it shows</th></tr></thead><tbody>
+<tr><td><a class="row-link" href="books.html">Books</a></td><td>Paged, sortable list (ngx-datatable), row Actions menu, book modal with the searchable author picker (NgbTypeahead), type, date and price validation.</td></tr>
+<tr><td><a class="row-link" href="authors.html">Authors</a></td><td>List with name, birth date, short bio; author modal; duplicate-name domain error; delete refused while the author has books.</td></tr>
+</tbody></table></div></div>
+<p class="hint" style="margin-top:var(--space-4)">The amber pill bottom-left marks where the demo badge goes in the demo build (PORT-38): bottom-start here, because ABP's toasts use the bottom-right corner.</p>
+</div></main>
+</div>
+</div>
+<div class="demo-badge-mock" role="note" aria-label="Placement of the demo badge (demo build only)" style="right:auto;left:calc(12px + env(safe-area-inset-left))">Demo · sample data</div>
+<script src="assets/combobox.js" defer></script>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<p id="status-live" class="visually-hidden" aria-live="polite"></p>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
