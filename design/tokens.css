@@ -1,0 +1,215 @@
+/* GENERATED from design/tokens.json by design/tools/build-tokens.mjs. Do not edit by hand. */
+:root {
+  --font-family-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-size-page-title: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
+  --font-size-h2: 1.25rem;
+  --font-size-h3: 1.0625rem;
+  --font-size-body: 1rem;
+  --font-size-control: 0.9375rem;
+  --font-size-small: 0.875rem;
+  --font-size-xs: 0.8125rem;
+  --font-size-kpi: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --font-leading-tight: 1.15;
+  --font-leading-snug: 1.35;
+  --font-leading-body: 1.55;
+  --font-tracking-heading: -0.015em;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-page: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --size-topbar: 3.5rem;
+  --size-sidenav: 16rem;
+  --size-rail: 5rem;
+  --size-content: 90rem;
+  --size-form: 44rem;
+  --size-control: 2.5rem;
+  --size-target: 2.75rem;
+  --size-badge-clearance: 5rem;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(16 18 27 / 0.05);
+  --shadow-raised: 0 2px 4px rgb(16 18 27 / 0.08), 0 12px 32px rgb(16 18 27 / 0.14);
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 400ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --z-topbar: 30;
+  --z-drawer: 40;
+  --z-toast: 50;
+  --z-dialog: 60;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #F7F7F5;
+  --color-surface: #FFFFFF;
+  --color-surface2: #F0F1F4;
+  --color-row-hover: #F5F6F9;
+  --color-row-selected: #ECEEFF;
+  --color-text: #14161B;
+  --color-text-muted: #4A5060;
+  --color-border: #DEE1E7;
+  --color-border-strong: #7B8294;
+  --color-accent: #4338CA;
+  --color-accent-hover: #3730A3;
+  --color-on-accent: #FFFFFF;
+  --color-accent-soft: #ECEEFF;
+  --color-accent-soft-text: #3730A3;
+  --color-nav-text: #2F3442;
+  --color-nav-active-bg: #ECEEFF;
+  --color-nav-active-text: #3730A3;
+  --color-focus: #4338CA;
+  --color-danger: #B42318;
+  --color-danger-solid: #B42318;
+  --color-danger-solid-hover: #912018;
+  --color-on-danger: #FFFFFF;
+  --color-danger-soft: #FDEDEB;
+  --color-danger-text: #912018;
+  --color-success: #047857;
+  --color-success-soft: #E3F5EC;
+  --color-success-text: #05603F;
+  --color-warning-soft: #FFF1D6;
+  --color-warning-text: #7A4100;
+  --color-info-soft: #E6F0FB;
+  --color-info-text: #0B4A82;
+  --color-neutral-soft: #F0F1F4;
+  --color-neutral-text: #4A5060;
+  --color-badge-bg: #4338CA;
+  --color-badge-text: #FFFFFF;
+  --color-skeleton: #E8EAEF;
+  --color-skeleton-highlight: #F4F5F8;
+  --color-scrim: rgb(13 15 20 / 0.45);
+  --color-chart1: #4338CA;
+  --color-cover-a: #E4E6FB;
+  --color-cover-b: #DDF1EC;
+  --color-cover-c: #FBEBDA;
+  --color-cover-d: #F1E4F7;
+  --color-cover-ink: #1E2140;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0D0F14;
+  --color-surface: #151821;
+  --color-surface2: #1D212C;
+  --color-row-hover: #1A1E28;
+  --color-row-selected: #222650;
+  --color-text: #E9EBF1;
+  --color-text-muted: #A4AABA;
+  --color-border: #2A2F3C;
+  --color-border-strong: #6E7689;
+  --color-accent: #A5B4FC;
+  --color-accent-hover: #C7D2FE;
+  --color-on-accent: #12142B;
+  --color-accent-soft: #222650;
+  --color-accent-soft-text: #C7D2FE;
+  --color-nav-text: #C9CEDA;
+  --color-nav-active-bg: #222650;
+  --color-nav-active-text: #C7D2FE;
+  --color-focus: #A5B4FC;
+  --color-danger: #FF9B93;
+  --color-danger-solid: #F2706A;
+  --color-danger-solid-hover: #F78F89;
+  --color-on-danger: #1A0B0A;
+  --color-danger-soft: #3A1715;
+  --color-danger-text: #FFB4AB;
+  --color-success: #34D399;
+  --color-success-soft: #0F2E25;
+  --color-success-text: #6EE7B7;
+  --color-warning-soft: #33260B;
+  --color-warning-text: #FCD34D;
+  --color-info-soft: #12263F;
+  --color-info-text: #9CC7FA;
+  --color-neutral-soft: #232836;
+  --color-neutral-text: #B4BACA;
+  --color-badge-bg: #A5B4FC;
+  --color-badge-text: #12142B;
+  --color-skeleton: #222734;
+  --color-skeleton-highlight: #2B3141;
+  --color-scrim: rgb(0 0 0 / 0.6);
+  --color-chart1: #A5B4FC;
+  --color-cover-a: #1C2040;
+  --color-cover-b: #12302B;
+  --color-cover-c: #3A2812;
+  --color-cover-d: #2E1A3A;
+  --color-cover-ink: #E9EBF1;
+}
+
+/* No JS / no stored choice: follow the OS. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg: #0D0F14;
+    --color-surface: #151821;
+    --color-surface2: #1D212C;
+    --color-row-hover: #1A1E28;
+    --color-row-selected: #222650;
+    --color-text: #E9EBF1;
+    --color-text-muted: #A4AABA;
+    --color-border: #2A2F3C;
+    --color-border-strong: #6E7689;
+    --color-accent: #A5B4FC;
+    --color-accent-hover: #C7D2FE;
+    --color-on-accent: #12142B;
+    --color-accent-soft: #222650;
+    --color-accent-soft-text: #C7D2FE;
+    --color-nav-text: #C9CEDA;
+    --color-nav-active-bg: #222650;
+    --color-nav-active-text: #C7D2FE;
+    --color-focus: #A5B4FC;
+    --color-danger: #FF9B93;
+    --color-danger-solid: #F2706A;
+    --color-danger-solid-hover: #F78F89;
+    --color-on-danger: #1A0B0A;
+    --color-danger-soft: #3A1715;
+    --color-danger-text: #FFB4AB;
+    --color-success: #34D399;
+    --color-success-soft: #0F2E25;
+    --color-success-text: #6EE7B7;
+    --color-warning-soft: #33260B;
+    --color-warning-text: #FCD34D;
+    --color-info-soft: #12263F;
+    --color-info-text: #9CC7FA;
+    --color-neutral-soft: #232836;
+    --color-neutral-text: #B4BACA;
+    --color-badge-bg: #A5B4FC;
+    --color-badge-text: #12142B;
+    --color-skeleton: #222734;
+    --color-skeleton-highlight: #2B3141;
+    --color-scrim: rgb(0 0 0 / 0.6);
+    --color-chart1: #A5B4FC;
+    --color-cover-a: #1C2040;
+    --color-cover-b: #12302B;
+    --color-cover-c: #3A2812;
+    --color-cover-d: #2E1A3A;
+    --color-cover-ink: #E9EBF1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+  }
+}

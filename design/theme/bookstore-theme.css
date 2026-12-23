@@ -1,0 +1,132 @@
+/* BookStore theme overrides (PORT-77 → built in PORT-36).
+   Re-skins ABP's free LeptonX Lite theme (@abp/ng.theme.lepton-x 5.7.x → @volo/ngx-lepton-x.lite 5.7.1, LGPL-3.0)
+   and Bootstrap 5.3 (MIT) with the wave-2 tokens (../tokens.css, same values as the Employee and Bulky apps).
+   No LeptonX Lite file is copied or edited: this sheet loads AFTER the theme styles in angular.json "styles".
+   Selectors below were read from @volo/ngx-lepton-x.lite 5.7.1 assets/css/side-menu/layout-bundle.css and ng-bundle.css.
+   Theme switch: <html data-theme="light|dark" data-bs-theme="light|dark">, set by the app's theme toggle (see UX Spec — BookStore §4).
+   Verify every rule in PORT-36 against the running app; where a LeptonX Lite part cannot be themed, keep its layout and report it. */
+
+@import url("../tokens.css"); /* or add tokens.css to angular.json styles before this file */
+
+:root, [data-bs-theme] {
+  /* Bootstrap 5.3 globals */
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-emphasis-color: var(--color-text);
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-tertiary-bg: var(--color-surface2);
+  --bs-border-color: var(--color-border);
+  --bs-link-color: var(--color-accent);
+  --bs-link-color-rgb: 67, 56, 202;
+  --bs-link-hover-color: var(--color-accent-hover);
+  --bs-primary: var(--color-accent);
+  --bs-danger: var(--color-danger);
+  --bs-success: var(--color-success);
+  --bs-font-sans-serif: var(--font-family-body);
+  --bs-body-font-size: 0.9375rem;
+  --bs-border-radius: var(--radius-control);
+  --bs-border-radius-lg: var(--radius-card);
+  --bs-focus-ring-color: var(--color-focus);
+  /* LeptonX Lite variables */
+  --lpx-brand: var(--color-accent);
+  --lpx-primary: var(--color-accent);
+  --lpx-danger: var(--color-danger);
+  --lpx-success: var(--color-success);
+  --lpx-card-bg: var(--color-surface);
+  --lpx-card-title-text-color: var(--color-text);
+  --lpx-navbar-text-color: var(--color-nav-text);
+  --lpx-navbar-active-text-color: var(--color-nav-active-text);
+}
+[data-bs-theme="dark"] { --bs-link-color-rgb: 165, 180, 252; }
+
+/* Page, sidebar, top bar, footer: LeptonX Lite hard-codes #161616 / #f5f5f7 / #9198a5. */
+html, body, .lpx-login-area { background-color: var(--color-bg); }
+.lpx-content-container, .lpx-topbar-container .lpx-topbar, .lpx-footbar-container .lpx-footbar { background-color: var(--color-bg); }
+.lpx-topbar-container, .lpx-footbar-container { background-color: var(--color-surface); box-shadow: none; border-bottom: 1px solid var(--color-border); }
+.lpx-sidebar, .lpx-sidebar .lpx-logo-container, .lpx-sidebar-container .lpx-sidebar .lpx-nav .lpx-nav-menu,
+.lpx-mobile-navbar, .user-menu-groups, .lpx-mobile-nav-items, .lpx-brand-name { background-color: var(--color-surface); color: var(--color-nav-text); }
+.lpx-sidebar { border-right: 1px solid var(--color-border); }
+.lpx-brand-name, .lpx-brand-name.lpx-login-name { color: var(--color-text); font-family: var(--font-family-display); }
+.lpx-main-title { color: var(--color-text); font-family: var(--font-family-display); font-weight: 600; font-size: var(--font-size-page-title) !important; }
+
+/* Navigation items: same states as the kit's side navigation (current = soft accent + 3px bar + 600 weight). */
+.lpx-nav, .lpx-menu-item, .lpx-nav-menu .lpx-menu-item-link, .user-menu-groups .action { color: var(--color-nav-text); }
+.lpx-menu-item:hover, .lpx-nav-menu .lpx-menu-item-link:hover, .lpx-nav-menu .lpx-menu-item-link:hover .dd-icon, .user-menu-groups .btn-toggle { color: var(--color-text); background-color: var(--color-surface2); }
+.lpx-menu-item.selected, .lpx-nav-menu .lpx-menu-item-link.selected, .lpx-nav-menu .lpx-menu-item-link.expanded {
+  color: var(--color-nav-active-text); background-color: var(--color-nav-active-bg); font-weight: 600; box-shadow: inset 3px 0 0 var(--color-accent); border-radius: var(--radius-control);
+}
+.lpx-menu-item.selected .lpx-menu-item-icon, .lpx-nav-menu .lpx-menu-item-link.selected .lpx-menu-item-icon,
+.lpx-menu-item:hover .lpx-menu-item-icon, .lpx-nav-menu .lpx-menu-item-link:hover .lpx-menu-item-icon { color: var(--color-nav-active-text); }
+.lpx-menu-filter .menu-filter-input { color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border-strong); }
+.lpx-menu-filter .menu-filter-input::placeholder { color: var(--color-text-muted); }
+.lpx-nav-menu { scrollbar-color: var(--color-border-strong) var(--color-surface); }
+.lpx-nav-menu::-webkit-scrollbar-thumb { background-color: var(--color-border-strong); }
+
+/* Breadcrumb and footer text: #686b6e on our bg is below 4.5:1 in dark, so use the muted token. */
+.lpx-breadcrumb-item, .lpx-footbar-container .lpx-footbar .lpx-footbar-solo-links a,
+.lpx-footbar-container .lpx-footbar .lpx-footbar-copyright, .lpx-footbar-container .lpx-footbar .lpx-footbar-copyright a, .lpx-footer { color: var(--color-text-muted); }
+.lpx-breadcrumb-item { font-size: var(--font-size-small); }
+.lpx-breadcrumb-separator, .lpx-footbar-container .lpx-footbar .lpx-footbar-solo-links a { background: var(--color-border); border-color: var(--color-border); }
+.lpx-breadcrumb-dropdown { background-color: var(--color-surface); }
+.lpx-avatar .lpx-avatar-icon { color: var(--color-accent-soft-text); background-color: var(--color-accent-soft); }
+
+/* Cards and modals */
+.card { --bs-card-bg: var(--color-surface); --bs-card-border-color: var(--color-border); --bs-card-border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.card-title, .card-header h1, .card-header h2, .card-header h5 { font-family: var(--font-family-display); }
+.modal { --bs-modal-bg: var(--color-surface); --bs-modal-border-color: var(--color-border); --bs-modal-border-radius: var(--radius-dialog); --bs-modal-header-border-color: transparent; --bs-modal-footer-border-color: var(--color-border); }
+.modal-backdrop { --bs-backdrop-bg: #0d0f14; --bs-backdrop-opacity: 0.45; }
+.dropdown-menu { --bs-dropdown-bg: var(--color-surface); --bs-dropdown-color: var(--color-text); --bs-dropdown-border-color: var(--color-border); --bs-dropdown-link-color: var(--color-text); --bs-dropdown-link-hover-bg: var(--color-surface2); --bs-dropdown-link-hover-color: var(--color-text); --bs-dropdown-link-active-bg: var(--color-accent-soft); --bs-dropdown-link-active-color: var(--color-accent-soft-text); }
+
+/* Buttons: Bootstrap compiles colours into each .btn-* class, so set the per-button variables. */
+.btn { --bs-btn-font-weight: 600; --bs-btn-border-radius: var(--radius-control); --bs-btn-focus-box-shadow: none; min-height: var(--size-control); }
+.btn-primary { --bs-btn-bg: var(--color-accent); --bs-btn-border-color: var(--color-accent); --bs-btn-color: var(--color-on-accent); --bs-btn-hover-bg: var(--color-accent-hover); --bs-btn-hover-border-color: var(--color-accent-hover); --bs-btn-hover-color: var(--color-on-accent); --bs-btn-active-bg: var(--color-accent-hover); --bs-btn-active-border-color: var(--color-accent-hover); --bs-btn-active-color: var(--color-on-accent); --bs-btn-disabled-bg: var(--color-accent); --bs-btn-disabled-border-color: var(--color-accent); --bs-btn-disabled-color: var(--color-on-accent); }
+.btn-secondary, .btn-outline-primary, .btn-light { --bs-btn-bg: var(--color-surface); --bs-btn-border-color: var(--color-border-strong); --bs-btn-color: var(--color-text); --bs-btn-hover-bg: var(--color-surface2); --bs-btn-hover-border-color: var(--color-border-strong); --bs-btn-hover-color: var(--color-text); --bs-btn-active-bg: var(--color-surface2); --bs-btn-active-color: var(--color-text); --bs-btn-active-border-color: var(--color-border-strong); }
+.btn-danger { --bs-btn-bg: var(--color-danger-solid); --bs-btn-border-color: var(--color-danger-solid); --bs-btn-color: var(--color-on-danger); --bs-btn-hover-bg: var(--color-danger-solid-hover); --bs-btn-hover-border-color: var(--color-danger-solid-hover); --bs-btn-hover-color: var(--color-on-danger); }
+
+/* Forms */
+.form-control, .form-select { background-color: var(--color-surface); color: var(--color-text); border-color: var(--color-border-strong); border-radius: var(--radius-control); min-height: var(--size-control); }
+.form-control::placeholder { color: var(--color-text-muted); opacity: 1; }
+.form-control:focus, .form-select:focus { border-color: var(--color-focus); box-shadow: none; outline: var(--focus-width) solid var(--color-focus); outline-offset: 0; }
+.form-control.is-invalid, .form-select.is-invalid, .ng-invalid.ng-touched:not(form) { border: 2px solid var(--color-danger); background-image: none; }
+.invalid-feedback, .text-danger { color: var(--color-danger) !important; font-weight: 500; font-size: var(--font-size-small); }
+.form-label { font-weight: 600; font-size: var(--font-size-small); }
+.form-check-input:checked { background-color: var(--color-accent); border-color: var(--color-accent); }
+
+/* ngx-datatable (ABP list): LeptonX Lite hard-codes #ffffff, #e7e9ec and #686b6e. */
+.ngx-datatable.material, .ngx-datatable.material .datatable-header, .ngx-datatable.material .datatable-header .datatable-header-cell,
+.ngx-datatable.material .datatable-body .datatable-row-wrapper .datatable-body-row, .ngx-datatable.material .datatable-footer { background-color: var(--color-surface); color: var(--color-text); }
+.ngx-datatable.material .datatable-header { background-color: var(--color-surface2); border-bottom: 1px solid var(--color-border) !important; }
+.ngx-datatable.material .datatable-header .datatable-header-cell { background-color: var(--color-surface2); color: var(--color-text-muted); font-weight: 600; font-size: var(--font-size-small); }
+.ngx-datatable.material .datatable-body .datatable-row-wrapper .datatable-body-row .datatable-body-cell { color: var(--color-text); font-size: var(--font-size-small); border-bottom: 1px solid var(--color-border); }
+.ngx-datatable.material:not(.cell-selection) .datatable-body-row:hover,
+.ngx-datatable.material:not(.cell-selection) .datatable-body-row:hover .datatable-row-group { background-color: var(--color-row-hover) !important; }
+.ngx-datatable.material .datatable-footer { color: var(--color-text-muted) !important; border-top: 1px solid var(--color-border); }
+.ngx-datatable.material .datatable-footer .datatable-pager li a, .ngx-datatable.material .datatable-footer .datatable-pager li a:hover { color: var(--color-text); min-width: var(--size-control); height: var(--size-control); line-height: calc(var(--size-control) - 0.75rem); }
+.ngx-datatable.material .datatable-footer .datatable-pager li.active a { background-color: var(--color-accent); color: var(--color-on-accent); font-weight: 600; }
+.ngx-datatable.material .datatable-footer .datatable-pager li.disabled a { color: var(--color-text-muted) !important; }
+.ngx-datatable.material .empty-row { color: var(--color-text-muted); background: transparent; }
+.ngx-datatable.material .datatable-header .datatable-header-cell .datatable-icon-down:before,
+.ngx-datatable.material .datatable-header .datatable-header-cell .datatable-icon-up:before { color: var(--color-text); }
+
+/* ng-bootstrap typeahead and datepicker popups */
+ngb-typeahead-window.dropdown-menu .dropdown-item.active, ngb-typeahead-window .dropdown-item:hover { background-color: var(--color-row-selected); color: var(--color-text); }
+ngb-datepicker { background-color: var(--color-surface); color: var(--color-text); border-color: var(--color-border) !important; }
+.ngb-dp-header, .ngb-dp-weekdays, .ngb-dp-month-name { background-color: var(--color-surface2) !important; color: var(--color-text); }
+.ngb-dp-day .bg-primary, .ngb-dp-day .btn-light.active { background-color: var(--color-accent) !important; color: var(--color-on-accent) !important; }
+
+/* Focus: visible 3px ring everywhere (WCAG 2.4.7 / 2.4.13 target). */
+:focus-visible, .btn:focus-visible, .lpx-menu-item-link:focus-visible, .page-link:focus-visible { outline: var(--focus-width) solid var(--color-focus) !important; outline-offset: var(--focus-offset); box-shadow: none !important; }
+
+/* Autofill: LeptonX Lite forces #f5f5f7 + #438aa7 text, which fails contrast in dark. */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, textarea:-webkit-autofill, select:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text); -webkit-box-shadow: 0 0 0 1000px var(--color-surface2) inset; border-color: var(--color-border-strong);
+}
+
+/* ABP toaster and confirmation popup use the status tokens (icon + title + text; never colour alone). */
+.abp-toast-container .abp-toast { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); border-left-width: 4px; box-shadow: var(--shadow-raised); }
+.abp-toast-container .abp-toast.abp-toast-success { border-left-color: var(--color-success); }
+.abp-toast-container .abp-toast.abp-toast-error { border-left-color: var(--color-danger); }
+.confirmation .confirmation-backdrop { background: rgb(13 15 20 / 0.45); }
+.confirmation .confirmation-dialog { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--radius-dialog); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
