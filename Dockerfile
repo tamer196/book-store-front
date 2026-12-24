@@ -3,7 +3,7 @@
 # the entrypoint renders /tmp/dynamic-env.json from environment variables (see docker/40-dynamic-env.sh).
 FROM node:24.23.0-alpine3.25 AS build
 WORKDIR /app
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci --ignore-scripts
 COPY . .
 RUN npm run build:prod
