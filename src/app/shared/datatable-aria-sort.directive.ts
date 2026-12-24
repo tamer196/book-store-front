@@ -1,28 +1,38 @@
-import { AfterViewInit, Directive, ElementRef, OnDestroy, inject } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, NgZone, OnDestroy, inject } from '@angular/core';
 
 /**
  * ngx-datatable marks the sorted header with the classes `sort-asc` / `sort-desc` but exposes no `aria-sort`, and its
- * header cells cannot be reached from the keyboard. This directive mirrors the classes into `aria-sort`, makes the
- * sortable headers focusable and lets Enter or Space sort them (UX Spec — BookStore §6, a11y).
+ * sortable header cells react to Enter but not to Space. This directive mirrors the classes into `aria-sort` and lets
+ * Space sort too (UX Spec — BookStore §6, a11y). The cells are already focusable (tabindex) and Enter works natively.
  */
 @Directive({ selector: 'ngx-datatable[appAriaSort]' })
 export class DatatableAriaSortDirective implements AfterViewInit, OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly zone = inject(NgZone);
   private observer?: MutationObserver;
+  private frame = 0;
 
   ngAfterViewInit(): void {
     this.sync();
     this.host.addEventListener('keydown', this.onKeydown);
-    this.observer = new MutationObserver(() => this.sync());
-    this.observer.observe(this.host, {
-      subtree: true,
-      childList: true,
-      attributes: true,
-      attributeFilter: ['class'],
+    // Outside Angular's zone: zone.js patches MutationObserver, and ngx-datatable re-applies classes on every change
+    // detection, so an observer inside the zone would trigger the next change detection forever and freeze the page.
+    this.zone.runOutsideAngular(() => {
+      this.observer = new MutationObserver(() => {
+        cancelAnimationFrame(this.frame);
+        this.frame = requestAnimationFrame(() => this.sync());
+      });
+      this.observer.observe(this.host, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['class'],
+      });
     });
   }
 
   ngOnDestroy(): void {
+    cancelAnimationFrame(this.frame);
     this.observer?.disconnect();
     this.host.removeEventListener('keydown', this.onKeydown);
   }
@@ -41,21 +51,12 @@ export class DatatableAriaSortDirective implements AfterViewInit, OnDestroy {
       if (cell.getAttribute('aria-sort') !== sort) {
         cell.setAttribute('aria-sort', sort);
       }
-      if (!cell.hasAttribute('tabindex')) {
-        cell.setAttribute('tabindex', '0');
-      }
-      if (cell.getAttribute('role') !== 'columnheader') {
-        cell.setAttribute('role', 'columnheader');
-      }
     });
   }
 
   private readonly onKeydown = (event: KeyboardEvent): void => {
     const target = event.target as HTMLElement | null;
-    if (
-      (event.key === 'Enter' || event.key === ' ') &&
-      target?.matches('.datatable-header-cell.sortable')
-    ) {
+    if (event.key === ' ' && target?.matches('.datatable-header-cell.sortable')) {
       event.preventDefault();
       (
         (target.querySelector('.datatable-header-cell-label') as HTMLElement | null) ?? target

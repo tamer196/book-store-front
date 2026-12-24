@@ -16,6 +16,9 @@ class FakeDatatableComponent {}
 })
 class HostComponent {}
 
+/** The directive re-reads the header classes in an animation frame after a mutation. */
+const flush = () => new Promise(resolve => setTimeout(resolve, 50));
+
 describe('DatatableAriaSortDirective', () => {
   async function setup() {
     const fixture = TestBed.createComponent(HostComponent);
@@ -25,7 +28,7 @@ describe('DatatableAriaSortDirective', () => {
       <div class="datatable-header-cell sortable sort-asc" id="h1"><span class="datatable-header-cell-label">Name</span></div>
       <div class="datatable-header-cell sortable" id="h2"><span class="datatable-header-cell-label">Birth</span></div>
       <div class="datatable-header-cell" id="h3">Bio</div>`;
-    await Promise.resolve(); // MutationObserver callbacks run as microtasks
+    await flush();
     return { fixture, table, cell: (id: string) => table.querySelector<HTMLElement>('#' + id)! };
   }
 
@@ -40,20 +43,18 @@ describe('DatatableAriaSortDirective', () => {
     const { cell } = await setup();
 
     cell('h1').classList.replace('sort-asc', 'sort-desc');
-    await Promise.resolve();
+    await flush();
 
     expect(cell('h1').getAttribute('aria-sort')).toBe('descending');
   });
 
-  it('leaves non-sortable headers without aria-sort and makes sortable ones focusable', async () => {
+  it('leaves non-sortable headers without aria-sort', async () => {
     const { cell } = await setup();
 
     expect(cell('h3').hasAttribute('aria-sort')).toBe(false);
-    expect(cell('h3').hasAttribute('tabindex')).toBe(false);
-    expect(cell('h2').getAttribute('tabindex')).toBe('0');
   });
 
-  it('sorts from the keyboard: Enter and Space click the header label', async () => {
+  it('sorts from the keyboard: Space clicks the header label (Enter is native)', async () => {
     const { cell } = await setup();
     const label = cell('h2').querySelector('.datatable-header-cell-label') as HTMLElement;
     const click = vi.fn();
@@ -63,6 +64,6 @@ describe('DatatableAriaSortDirective', () => {
     cell('h2').dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
     cell('h2').dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true }));
 
-    expect(click).toHaveBeenCalledTimes(2);
+    expect(click).toHaveBeenCalledTimes(1);
   });
 });

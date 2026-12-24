@@ -78,7 +78,7 @@ test.describe('Authors', () => {
     await expect(rows).toHaveCount(10);
     await expect(rows.first()).toContainText('Anil Rao'); // sorted by name by default
 
-    await page.getByRole('link', { name: /page 2/i }).click();
+    await page.locator('datatable-pager').getByRole('button', { name: '2', exact: true }).click();
     await expect(rows).toHaveCount(2);
 
     const nameHeader = page.getByRole('columnheader', { name: 'Name' });
