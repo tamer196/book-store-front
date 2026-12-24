@@ -1,17 +1,18 @@
-import { AuthService } from '@abp/ng.core';
-import { Component } from '@angular/core';
+import { AuthService, LocalizationPipe, PermissionDirective } from '@abp/ng.core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
+  imports: [LocalizationPipe, PermissionDirective, RouterLink],
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent {
-  get hasLoggedIn(): boolean {
-    return this.authService.isAuthenticated
-  }
+  private readonly authService = inject(AuthService);
 
-  constructor(private authService: AuthService) {}
+  get hasLoggedIn(): boolean {
+    return this.authService.isAuthenticated;
+  }
 
   login() {
     this.authService.navigateToLogin();

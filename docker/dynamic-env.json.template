@@ -1,0 +1,12 @@
+{
+  "application": { "baseUrl": "${APP_URL}" },
+  "oAuthConfig": {
+    "issuer": "${AUTH_ISSUER}",
+    "redirectUri": "${APP_URL}",
+    "clientId": "${AUTH_CLIENT_ID}"
+  },
+  "apis": {
+    "default": { "url": "${API_URL}" },
+    "AbpAccountPublic": { "url": "${AUTH_ISSUER}" }
+  }
+}

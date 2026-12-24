@@ -1,35 +1,37 @@
 import { Environment } from '@abp/ng.core';
 
-const baseUrl = 'http://localhost:4200';
-
-const oAuthConfig = {
-  issuer: 'https://localhost:44395/',
-  redirectUri: baseUrl,
-  clientId: 'BookStore_App',
-  responseType: 'code',
-  scope: 'offline_access BookStore',
-  requireHttps: true,
-};
+/**
+ * Production build. No address is baked in: the placeholders below are replaced at start-up by the values in
+ * /dynamic-env.json (remoteEnv), rendered by the Docker image from APP_URL, API_URL, AUTH_ISSUER and AUTH_CLIENT_ID.
+ * If the file is missing the app fails visibly instead of calling a wrong server.
+ */
+const unset = 'https://configuration-missing.invalid';
 
 export const environment = {
   production: true,
   application: {
-    baseUrl,
+    baseUrl: unset,
     name: 'BookStore',
   },
-  oAuthConfig,
+  oAuthConfig: {
+    issuer: `${unset}/`,
+    redirectUri: unset,
+    clientId: 'BookStore_App',
+    responseType: 'code',
+    scope: 'offline_access BookStore',
+  },
   apis: {
     default: {
-      url: 'https://localhost:44395',
+      url: unset,
       rootNamespace: 'Acme.BookStore',
     },
     AbpAccountPublic: {
-      url: oAuthConfig.issuer,
+      url: `${unset}/`,
       rootNamespace: 'AbpAccountPublic',
     },
   },
   remoteEnv: {
-    url: '/getEnvConfig',
-    mergeStrategy: 'deepmerge'
-  }
+    url: '/dynamic-env.json',
+    mergeStrategy: 'deepmerge',
+  },
 } as Environment;

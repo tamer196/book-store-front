@@ -1,0 +1,92 @@
+# shared: ci-frontend v1.0.2 (tamer196/tamer196.github.io/shared), adapted: no Pages deploy yet (demo mode is PORT-38).
+# Hardening (ADR-013): no pull_request_target/workflow_run with PR code; no ${{ github.event.* }} in run:;
+# actions pinned to verified SHAs; persist-credentials: false; npm ci --ignore-scripts.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NG_CLI_ANALYTICS: "false"
+  # Pinned by tag and digest (same pin as ReportingTool): a re-pushed tag cannot swap the scanner.
+  TRIVY_IMAGE: aquasec/trivy:0.75.0@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa
+
+jobs:
+  frontend:
+    name: Front end (Angular)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies (install scripts off)
+        run: npm ci --ignore-scripts
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm run test:ci
+
+      - name: Production build
+        run: npm run build:prod
+
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E (API faked in the browser)
+        run: npm run e2e
+
+      - name: Upload test reports
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  security:
+    name: Security scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Scan repository (vulnerable dependencies, secrets, misconfigurations)
+        run: >
+          docker run --rm -v "$PWD:/repo" -w /repo "$TRIVY_IMAGE"
+          fs --scanners vuln,secret,misconfig --secret-config trivy-secret.yaml
+          --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress .
+
+      - name: Build the Docker image (keeps "run with Docker" working)
+        run: docker build --tag bookstore-front:ci .
+
+      - name: Scan the image
+        run: >
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMAGE"
+          image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress bookstore-front:ci

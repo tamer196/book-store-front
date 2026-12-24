@@ -1,0 +1,17 @@
+/* Replaces LeptonX Lite's font-bundle.css, which @imports Google Fonts (a third-party request).
+   LeptonX loads a stylesheet called "font-bundle.css" on start; angular.json maps that bundle name to this file,
+   so the theme package itself is untouched. Inter and Space Grotesk are self-hosted (SIL OFL 1.1; licences in ./fonts). */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('./fonts/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+}

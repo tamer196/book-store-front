@@ -32,8 +32,12 @@ const block = (selector, vars) =>
 
 const { color, ...staticGroups } = tokens;
 const staticVars = flatten(staticGroups);
-const light = flatten({ color: color.light });
-const dark = flatten({ color: color.dark });
+// Bootstrap 5.3 colours links with rgba(var(--bs-link-color-rgb), ...): emit the accent as an "r, g, b" triplet so no
+// theme sheet has to hand-copy it (PORT-36 review nit).
+const rgbTriplet = (hex) => hexToRgb(hex).map((c) => Math.round(c * 255)).join(", ");
+const withRgb = (theme) => [...flatten({ color: theme }), ["--color-accent-rgb", rgbTriplet(theme.accent)]];
+const light = withRgb(color.light);
+const dark = withRgb(color.dark);
 
 const header = `/* GENERATED from design/${inFile} by design/tools/build-tokens.mjs. Do not edit by hand. */\n`;
 const css =

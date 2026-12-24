@@ -1,16 +1,117 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles. The look comes from design/tokens.css + design/theme/bookstore-theme.css (angular.json "styles"). */
 
-:root .lpx-theme-dark {
+:root[data-theme='dark'] {
+  /* The mark only: LeptonX prints the application name ("BookStore") next to it. */
   --lpx-logo: url('/assets/images/logo/logo-light.svg');
   --lpx-logo-icon: url('/assets/images/logo/icon.svg');
 }
 
-:root .lpx-theme-light {
+:root[data-theme='light'] {
   --lpx-logo: url('/assets/images/logo/logo-dark.svg');
   --lpx-logo-icon: url('/assets/images/logo/icon.svg');
 }
-:root{
+
+:root {
   --lpx-theme-light-bg: url('/assets/images/login/login-bg-img-light.svg');
   --lpx-theme-dim-bg: url('/assets/images/login/login-bg-img-dim.svg');
   --lpx-theme-dark-bg: url('/assets/images/login/login-bg-img-dark.svg');
+}
+
+body {
+  font-family: var(--font-family-body);
+}
+
+/* Lists, empty state and the small-screen cards (UX Spec — BookStore §4.1/§4.2). */
+.page-card .card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.empty-state h2 {
+  font-size: 1.125rem;
+  font-family: var(--font-family-display);
+  margin-bottom: 0.25rem;
+}
+
+.empty-state p {
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+.record-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.record-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  padding: 0.75rem 1rem;
+}
+
+.record-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0.5rem 0 0;
+  font-size: var(--font-size-small);
+}
+
+.record-card dt {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.record-card dd {
+  margin: 0;
+}
+
+.cell-muted {
+  color: var(--color-text-muted);
+}
+
+.cell-clamp {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visually-hidden-focusable:not(:focus):not(:focus-within) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+}
+
+/* LeptonX Lite hard-codes #686b6e for headings, which fails contrast on the dark surface (OQ-W2-5). The sheet only sets
+   the display font, so the colour token is applied here, at the heading level the pages use. */
+.page-card .card-header h1,
+.page-card .empty-state h2,
+.modal-title {
+  color: var(--color-text);
+}
+
+/* The brand mark sits left of the application name: keep a gap and its natural size. */
+.lpx-brand-logo {
+  background-repeat: no-repeat;
+}
+
+/* The author picker's suggestion list is as wide as the field it belongs to. */
+ngb-typeahead-window.dropdown-menu {
+  min-width: min(100%, 28rem);
 }
