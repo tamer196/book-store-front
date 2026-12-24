@@ -8,5 +8,6 @@ out-tsc
 coverage
 playwright-report
 test-results
-design
+design/prototype
+design/tools
 *.md
