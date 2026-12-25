@@ -4,7 +4,7 @@
 # Use your own project name:  COMPOSE_PROJECT_NAME=bookstore-front-<handle>
 services:
   unit:
-    image: node:24.23.0-alpine3.25
+    image: node:26.15.1-alpine3.25
     working_dir: /app
     environment:
       CI: "true"

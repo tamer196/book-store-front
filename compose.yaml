@@ -3,7 +3,7 @@
 # Use your own project name and ports when sharing the machine:  COMPOSE_PROJECT_NAME=bookstore-front-<handle> WEB_PORT=<port>
 services:
   dev:
-    image: node:24.23.0-alpine3.25
+    image: node:26.15.1-alpine3.25
     working_dir: /app
     command: sh -c "npm ci --ignore-scripts && npm start -- --host 0.0.0.0 --port 3050 --poll 1000"
     environment:
