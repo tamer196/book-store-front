@@ -6,7 +6,8 @@
    Theme switch: <html data-theme="light|dark" data-bs-theme="light|dark">, set by the app's theme toggle (see UX Spec — BookStore §4).
    Verify every rule in PORT-36 against the running app; where a LeptonX Lite part cannot be themed, keep its layout and report it. */
 
-@import url("../tokens.css"); /* or add tokens.css to angular.json styles before this file */
+/* Needs design/tokens.css: angular.json "styles" lists tokens.css first, then this sheet, both after the theme styles.
+   (No @import here: a relative @import breaks once the sheet is bundled.) */
 
 :root, [data-bs-theme] {
   /* Bootstrap 5.3 globals */
@@ -17,7 +18,7 @@
   --bs-tertiary-bg: var(--color-surface2);
   --bs-border-color: var(--color-border);
   --bs-link-color: var(--color-accent);
-  --bs-link-color-rgb: 67, 56, 202;
+  --bs-link-color-rgb: var(--color-accent-rgb); /* generated from the accent token, never copied by hand */
   --bs-link-hover-color: var(--color-accent-hover);
   --bs-primary: var(--color-accent);
   --bs-danger: var(--color-danger);
@@ -37,7 +38,6 @@
   --lpx-navbar-text-color: var(--color-nav-text);
   --lpx-navbar-active-text-color: var(--color-nav-active-text);
 }
-[data-bs-theme="dark"] { --bs-link-color-rgb: 165, 180, 252; }
 
 /* Page, sidebar, top bar, footer: LeptonX Lite hard-codes #161616 / #f5f5f7 / #9198a5. */
 html, body, .lpx-login-area { background-color: var(--color-bg); }
@@ -57,6 +57,13 @@ html, body, .lpx-login-area { background-color: var(--color-bg); }
 }
 .lpx-menu-item.selected .lpx-menu-item-icon, .lpx-nav-menu .lpx-menu-item-link.selected .lpx-menu-item-icon,
 .lpx-menu-item:hover .lpx-menu-item-icon, .lpx-nav-menu .lpx-menu-item-link:hover .lpx-menu-item-icon { color: var(--color-nav-active-text); }
+/* Sub-menu items (Books, Authors): LeptonX Lite hard-codes #222 for their hover and selected background
+   (.lpx-inner-menu-item .lpx-menu-item-link), which the item rules above do not reach. Found in PORT-36 (OQ-W2-5). */
+.lpx-nav-menu .lpx-inner-menu-item .lpx-menu-item-link, .lpx-inner-menu-item .lpx-menu-item-link { color: var(--color-nav-text); }
+.lpx-nav-menu .lpx-inner-menu-item .lpx-menu-item-link:hover, .lpx-inner-menu-item .lpx-menu-item-link:hover { background-color: var(--color-surface2); color: var(--color-text); }
+.lpx-nav-menu .lpx-inner-menu-item .lpx-menu-item-link.selected, .lpx-inner-menu-item .lpx-menu-item-link.selected {
+  background-color: var(--color-nav-active-bg); color: var(--color-nav-active-text); font-weight: 600; box-shadow: inset 3px 0 0 var(--color-accent); border-radius: var(--radius-control);
+}
 .lpx-menu-filter .menu-filter-input { color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border-strong); }
 .lpx-menu-filter .menu-filter-input::placeholder { color: var(--color-text-muted); }
 .lpx-nav-menu { scrollbar-color: var(--color-border-strong) var(--color-surface); }
@@ -73,9 +80,12 @@ html, body, .lpx-login-area { background-color: var(--color-bg); }
 /* Cards and modals */
 .card { --bs-card-bg: var(--color-surface); --bs-card-border-color: var(--color-border); --bs-card-border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 .card-title, .card-header h1, .card-header h2, .card-header h5 { font-family: var(--font-family-display); }
-.modal { --bs-modal-bg: var(--color-surface); --bs-modal-border-color: var(--color-border); --bs-modal-border-radius: var(--radius-dialog); --bs-modal-header-border-color: transparent; --bs-modal-footer-border-color: var(--color-border); }
+.modal { --bs-modal-bg: var(--color-surface); --bs-modal-border-color: var(--color-border); --bs-modal-border-radius: var(--radius-dialog); --bs-modal-color: var(--color-text); --bs-modal-header-border-color: transparent; --bs-modal-footer-border-color: var(--color-border); }
 .modal-backdrop { --bs-backdrop-bg: #0d0f14; --bs-backdrop-opacity: 0.45; }
 .dropdown-menu { --bs-dropdown-bg: var(--color-surface); --bs-dropdown-color: var(--color-text); --bs-dropdown-border-color: var(--color-border); --bs-dropdown-link-color: var(--color-text); --bs-dropdown-link-hover-bg: var(--color-surface2); --bs-dropdown-link-hover-color: var(--color-text); --bs-dropdown-link-active-bg: var(--color-accent-soft); --bs-dropdown-link-active-color: var(--color-accent-soft-text); }
+
+/* LeptonX Lite sets #686b6e / #161616 on modal text and headings; the modal content takes the text token instead. */
+.modal-content, .modal-title, .modal-header .h5, .modal-header .modal-title, .card .card-title { color: var(--color-text); } /* LeptonX: .modal-header .h5 and .card .card-title are #161616 */
 
 /* Buttons: Bootstrap compiles colours into each .btn-* class, so set the per-button variables. */
 .btn { --bs-btn-font-weight: 600; --bs-btn-border-radius: var(--radius-control); --bs-btn-focus-box-shadow: none; min-height: var(--size-control); }
@@ -86,8 +96,8 @@ html, body, .lpx-login-area { background-color: var(--color-bg); }
 /* Forms */
 .form-control, .form-select { background-color: var(--color-surface); color: var(--color-text); border-color: var(--color-border-strong); border-radius: var(--radius-control); min-height: var(--size-control); }
 .form-control::placeholder { color: var(--color-text-muted); opacity: 1; }
-.form-control:focus, .form-select:focus { border-color: var(--color-focus); box-shadow: none; outline: var(--focus-width) solid var(--color-focus); outline-offset: 0; }
-.form-control.is-invalid, .form-select.is-invalid, .ng-invalid.ng-touched:not(form) { border: 2px solid var(--color-danger); background-image: none; }
+.form-control:focus, .form-select:focus { background-color: var(--color-surface); color: var(--color-text); border-color: var(--color-focus); box-shadow: none; outline: var(--focus-width) solid var(--color-focus); outline-offset: 0; }
+.form-control.is-invalid, .form-select.is-invalid, .form-control.ng-invalid.ng-touched, .form-select.ng-invalid.ng-touched { border: 2px solid var(--color-danger); background-image: none; }
 .invalid-feedback, .text-danger { color: var(--color-danger) !important; font-weight: 500; font-size: var(--font-size-small); }
 .form-label { font-weight: 600; font-size: var(--font-size-small); }
 .form-check-input:checked { background-color: var(--color-accent); border-color: var(--color-accent); }

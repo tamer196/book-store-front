@@ -1,0 +1,13 @@
+.git
+.github
+.env
+node_modules
+dist
+.angular
+out-tsc
+coverage
+playwright-report
+test-results
+design/prototype
+design/tools
+*.md

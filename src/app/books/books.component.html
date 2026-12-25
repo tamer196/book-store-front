@@ -1,0 +1,333 @@
+<main>
+  <div class="card page-card" [attr.aria-busy]="loading()">
+    <div class="card-header">
+      <h1 class="h4 mb-0">{{ '::Menu:Books' | abpLocalization }}</h1>
+      <button
+        *abpPermission="'BookStore.Books.Create'"
+        id="create-book"
+        type="button"
+        class="btn btn-primary"
+        (click)="create()"
+      >
+        <i class="fa fa-plus me-1" aria-hidden="true"></i>{{ '::NewBook' | abpLocalization }}
+      </button>
+    </div>
+
+    <div class="card-body">
+      @if (showEmpty()) {
+        <div class="empty-state">
+          <h2>{{ '::NoBooksYet' | abpLocalization }}</h2>
+          <p>{{ '::NoBooksYetDetail' | abpLocalization }}</p>
+          <button
+            *abpPermission="'BookStore.Books.Create'"
+            type="button"
+            class="btn btn-primary"
+            (click)="create()"
+          >
+            {{ '::NewBook' | abpLocalization }}
+          </button>
+        </div>
+      } @else {
+        <div class="d-none d-md-block">
+          <ngx-datatable
+            default
+            appAriaSort
+            [rows]="items()"
+            [count]="totalCount()"
+            [list]="list"
+            [attr.aria-label]="'::Menu:Books' | abpLocalization"
+          >
+            @if (hasActions) {
+              <ngx-datatable-column
+                [name]="'::Actions' | abpLocalization"
+                [maxWidth]="150"
+                [sortable]="false"
+              >
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                  <div ngbDropdown container="body" class="d-inline-block">
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm"
+                      ngbDropdownToggle
+                      [attr.aria-label]="'::ActionsFor' | abpLocalization: row.name"
+                    >
+                      <i class="fa fa-cog me-1" aria-hidden="true"></i
+                      >{{ '::Actions' | abpLocalization }}
+                    </button>
+                    <div ngbDropdownMenu>
+                      <button
+                        *abpPermission="'BookStore.Books.Edit'"
+                        ngbDropdownItem
+                        type="button"
+                        (click)="edit(row)"
+                      >
+                        {{ '::Edit' | abpLocalization }}
+                      </button>
+                      <button
+                        *abpPermission="'BookStore.Books.Delete'"
+                        ngbDropdownItem
+                        type="button"
+                        (click)="remove(row)"
+                      >
+                        {{ '::Delete' | abpLocalization }}
+                      </button>
+                    </div>
+                  </div>
+                </ng-template>
+              </ngx-datatable-column>
+            }
+            <ngx-datatable-column [name]="'::Name' | abpLocalization" prop="name" />
+            <!-- The API cannot sort by author name (it is not a column of the book), so this header is not sortable. -->
+            <ngx-datatable-column
+              [name]="'::Author' | abpLocalization"
+              prop="authorName"
+              [sortable]="false"
+            />
+            <ngx-datatable-column [name]="'::Type' | abpLocalization" prop="type">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                {{ typeLabelKey(row.type) | abpLocalization }}
+              </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [name]="'::PublishDate' | abpLocalization" prop="publishDate">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                {{ row.publishDate | date: 'mediumDate' }}
+              </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column [name]="'::Price' | abpLocalization" prop="price">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                {{ row.price | currency: 'USD' : 'symbol' : '1.2-2' }}
+              </ng-template>
+            </ngx-datatable-column>
+          </ngx-datatable>
+        </div>
+
+        <ul class="record-cards d-md-none">
+          @for (book of items(); track book.id) {
+            <li class="record-card">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <strong>{{ book.name }}</strong>
+                  <div class="cell-muted">{{ book.authorName }}</div>
+                </div>
+                @if (hasActions) {
+                  <div ngbDropdown container="body" placement="bottom-end">
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm"
+                      ngbDropdownToggle
+                      [attr.aria-label]="'::ActionsFor' | abpLocalization: book.name"
+                    >
+                      {{ '::Actions' | abpLocalization }}
+                    </button>
+                    <div ngbDropdownMenu>
+                      <button
+                        *abpPermission="'BookStore.Books.Edit'"
+                        ngbDropdownItem
+                        type="button"
+                        (click)="edit(book)"
+                      >
+                        {{ '::Edit' | abpLocalization }}
+                      </button>
+                      <button
+                        *abpPermission="'BookStore.Books.Delete'"
+                        ngbDropdownItem
+                        type="button"
+                        (click)="remove(book)"
+                      >
+                        {{ '::Delete' | abpLocalization }}
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+              <dl>
+                <dt>{{ '::Type' | abpLocalization }}</dt>
+                <dd>{{ typeLabelKey(book.type) | abpLocalization }}</dd>
+                <dt>{{ '::Published' | abpLocalization }}</dt>
+                <dd>{{ book.publishDate | date: 'mediumDate' }}</dd>
+                <dt>{{ '::Price' | abpLocalization }}</dt>
+                <dd>{{ book.price | currency: 'USD' : 'symbol' : '1.2-2' }}</dd>
+              </dl>
+            </li>
+          }
+        </ul>
+        @if (totalCount() > list.maxResultCount) {
+          <ngb-pagination
+            class="d-md-none d-flex justify-content-center mt-3"
+            [collectionSize]="totalCount()"
+            [pageSize]="list.maxResultCount"
+            [page]="list.page + 1"
+            [maxSize]="3"
+            [boundaryLinks]="false"
+            (pageChange)="onPage($event)"
+          />
+        }
+      }
+    </div>
+  </div>
+</main>
+
+<abp-modal
+  [(visible)]="modalOpen"
+  [busy]="saving()"
+  [options]="{ size: 'lg', keyboard: true, ariaLabelledBy: 'book-modal-title' }"
+>
+  <ng-template #abpHeader>
+    <h2 id="book-modal-title" class="modal-title h5">
+      {{ (editing() ? '::EditBook' : '::NewBook') | abpLocalization }}
+    </h2>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <form id="book-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="mb-3">
+        <label for="book-author" class="form-label"
+          >{{ '::Author' | abpLocalization }} <span aria-hidden="true">*</span></label
+        >
+        <input
+          #authorInput
+          id="book-author"
+          type="text"
+          class="form-control"
+          formControlName="author"
+          autocomplete="off"
+          aria-required="true"
+          [ngbTypeahead]="searchAuthors"
+          [inputFormatter]="formatAuthor"
+          [resultFormatter]="formatAuthor"
+          [editable]="false"
+          [focusFirst]="true"
+          [class.is-invalid]="showError('author')"
+          [attr.aria-invalid]="showError('author')"
+          [attr.aria-describedby]="
+            'book-author-hint' +
+            (noMatch() ? ' book-author-nomatch' : '') +
+            (showError('author') ? ' book-author-error' : '')
+          "
+          (focus)="onAuthorFocus()"
+          (click)="onAuthorClick()"
+        />
+        <div id="book-author-hint" class="form-text">{{ '::ChooseAuthor' | abpLocalization }}</div>
+        @if (noMatch()) {
+          <div id="book-author-nomatch" class="form-text" role="status">
+            {{ '::NoAuthorMatch' | abpLocalization: search().term.trim() }}
+          </div>
+        }
+        @if (showError('author')) {
+          <div id="book-author-error" class="invalid-feedback d-block">
+            {{ '::AuthorRequired' | abpLocalization }}
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="book-name" class="form-label"
+          >{{ '::Name' | abpLocalization }} <span aria-hidden="true">*</span></label
+        >
+        <input
+          id="book-name"
+          type="text"
+          class="form-control"
+          formControlName="name"
+          autocomplete="off"
+          [maxlength]="nameMax"
+          aria-required="true"
+          [class.is-invalid]="showError('name')"
+          [attr.aria-invalid]="showError('name')"
+          [attr.aria-describedby]="showError('name') ? 'book-name-error' : null"
+        />
+        @if (showError('name')) {
+          <div id="book-name-error" class="invalid-feedback d-block">
+            {{ '::BookNameRequired' | abpLocalization }}
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="book-type" class="form-label"
+          >{{ '::Type' | abpLocalization }} <span aria-hidden="true">*</span></label
+        >
+        <select
+          id="book-type"
+          class="form-select"
+          formControlName="type"
+          aria-required="true"
+          [class.is-invalid]="showError('type')"
+          [attr.aria-invalid]="showError('type')"
+          [attr.aria-describedby]="showError('type') ? 'book-type-error' : null"
+        >
+          <option [ngValue]="null">{{ '::TypeRequired' | abpLocalization }}</option>
+          @for (type of bookTypes; track type.value) {
+            <option [ngValue]="type.value">{{ typeLabelKey(type.value) | abpLocalization }}</option>
+          }
+        </select>
+        @if (showError('type')) {
+          <div id="book-type-error" class="invalid-feedback d-block">
+            {{ '::TypeRequired' | abpLocalization }}
+          </div>
+        }
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="book-publish-date" class="form-label"
+            >{{ '::PublishDate' | abpLocalization }} <span aria-hidden="true">*</span></label
+          >
+          <input
+            id="book-publish-date"
+            type="date"
+            class="form-control"
+            formControlName="publishDate"
+            aria-required="true"
+            [class.is-invalid]="showError('publishDate')"
+            [attr.aria-invalid]="showError('publishDate')"
+            [attr.aria-describedby]="showError('publishDate') ? 'book-publish-date-error' : null"
+          />
+          @if (showError('publishDate')) {
+            <div id="book-publish-date-error" class="invalid-feedback d-block">
+              {{ '::PublishDateRequired' | abpLocalization }}
+            </div>
+          }
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="book-price" class="form-label"
+            >{{ '::Price' | abpLocalization }} <span aria-hidden="true">*</span></label
+          >
+          <input
+            id="book-price"
+            type="number"
+            inputmode="decimal"
+            step="0.01"
+            min="0.01"
+            class="form-control"
+            formControlName="price"
+            aria-required="true"
+            [class.is-invalid]="showError('price')"
+            [attr.aria-invalid]="showError('price')"
+            [attr.aria-describedby]="showError('price') ? 'book-price-error' : null"
+          />
+          @if (showError('price')) {
+            <div id="book-price-error" class="invalid-feedback d-block">
+              {{ '::PriceInvalid' | abpLocalization }}
+            </div>
+          }
+        </div>
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button type="button" class="btn btn-secondary" abpClose>
+      {{ '::Cancel' | abpLocalization }}
+    </button>
+    <abp-button
+      buttonType="submit"
+      formName="book-form"
+      iconClass="fa fa-check"
+      [loading]="saving()"
+    >
+      {{ '::Save' | abpLocalization }}
+    </abp-button>
+  </ng-template>
+</abp-modal>

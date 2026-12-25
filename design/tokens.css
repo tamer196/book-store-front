@@ -105,6 +105,7 @@
   --color-cover-c: #FBEBDA;
   --color-cover-d: #F1E4F7;
   --color-cover-ink: #1E2140;
+  --color-accent-rgb: 67, 56, 202;
 }
 
 :root[data-theme="dark"] {
@@ -153,6 +154,7 @@
   --color-cover-c: #3A2812;
   --color-cover-d: #2E1A3A;
   --color-cover-ink: #E9EBF1;
+  --color-accent-rgb: 165, 180, 252;
 }
 
 /* No JS / no stored choice: follow the OS. */
@@ -203,6 +205,7 @@
     --color-cover-c: #3A2812;
     --color-cover-d: #2E1A3A;
     --color-cover-ink: #E9EBF1;
+    --color-accent-rgb: 165, 180, 252;
   }
 }
 

@@ -1,0 +1,23 @@
+# Development: hot-reload dev server on http://localhost:${WEB_PORT:-3050}. Needs the BookStore API (see README).
+#   docker compose up
+# Use your own project name and ports when sharing the machine:  COMPOSE_PROJECT_NAME=bookstore-front-<handle> WEB_PORT=<port>
+services:
+  dev:
+    image: node:24.23.0-alpine3.25
+    working_dir: /app
+    command: sh -c "npm ci --ignore-scripts && npm start -- --host 0.0.0.0 --port 3050 --poll 1000"
+    environment:
+      NG_CLI_ANALYTICS: "false"
+    ports:
+      - "${WEB_PORT:-3050}:3050"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3050/"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 120s
+volumes:
+  node_modules:

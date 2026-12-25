@@ -1,0 +1,28 @@
+# Test runners; each service exits with the test result.
+#   docker compose -f compose.test.yaml run --rm unit    # lint + unit tests + production build
+#   docker compose -f compose.test.yaml run --rm e2e     # Playwright (needs only this file: the API is faked in the browser)
+# Use your own project name:  COMPOSE_PROJECT_NAME=bookstore-front-<handle>
+services:
+  unit:
+    image: node:24.23.0-alpine3.25
+    working_dir: /app
+    environment:
+      CI: "true"
+      NG_CLI_ANALYTICS: "false"
+    command: sh -c "npm ci --ignore-scripts && npm run lint && npm run test:ci && npm run build:prod"
+    volumes:
+      - .:/app
+      - node_modules_unit:/app/node_modules
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    working_dir: /app
+    environment:
+      CI: "true"
+      NG_CLI_ANALYTICS: "false"
+    command: sh -c "npm ci --ignore-scripts && npm run e2e"
+    volumes:
+      - .:/app
+      - node_modules_e2e:/app/node_modules
+volumes:
+  node_modules_unit:
+  node_modules_e2e:
