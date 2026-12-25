@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Production image: Angular build served by non-root nginx. The API and sign-in addresses are NOT baked in:
 # the entrypoint renders /tmp/dynamic-env.json from environment variables (see docker/40-dynamic-env.sh).
-FROM node:24.23.0-alpine3.25 AS build
+FROM node:26.15.1-alpine3.25 AS build
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --ignore-scripts
